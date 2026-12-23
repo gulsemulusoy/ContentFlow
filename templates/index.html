@@ -1,0 +1,102 @@
+
+{% extends "base.html" %}
+
+{% block title %}İçerik Takvimi | ContentFlow{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+    <div>
+        <h1>İçerik Yayın Takvimi</h1>
+        <p>Dijital içeriklerini tek bir yerden planla ve yönet.</p>
+    </div>
+</section>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span>Toplam İçerik</span>
+        <h2>{{ contents|length }}</h2>
+        <small>Tüm içeriklerin</small>
+    </div>
+
+    <div class="stat-card">
+        <span>Planlanan</span>
+        <h2>{{ contents|selectattr('status', 'equalto', 'Planlandı')|list|length }}</h2>
+        <small>Yayın bekleyenler</small>
+    </div>
+
+    <div class="stat-card">
+        <span>Yayınlanan</span>
+        <h2>{{ contents|selectattr('status', 'equalto', 'Yayınlandı')|list|length }}</h2>
+        <small>Tamamlanan içerikler</small>
+    </div>
+
+    <div class="stat-card">
+        <span>Taslaklar</span>
+        <h2>{{ contents|selectattr('status', 'equalto', 'Taslak')|list|length }}</h2>
+        <small>Hazırlık aşamasındakiler</small>
+    </div>
+</div>
+
+<section class="content-panel">
+    <div class="panel-heading">
+        <div>
+            <h3>İçerik Listesi</h3>
+            <p>Planladığın bütün dijital içerikler</p>
+        </div>
+        <a href="{{ url_for('add_content') }}" class="secondary-btn">
+            + İçerik Ekle
+        </a>
+    </div>
+
+    {% if contents %}
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>İÇERİK</th>
+                    <th>PLATFORM</th>
+                    <th>YAYIN TARİHİ</th>
+                    <th>DURUM</th>
+                    <th>İŞLEMLER</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for content in contents %}
+                <tr>
+                    <td>
+                        <strong>{{ content.title }}</strong>
+                        <small class="description-cell">{{ content.description }}</small>
+                    </td>
+                    <td>{{ content.platform }}</td>
+                    <td>{{ content.publish_date }}</td>
+                    <td>
+                        <span class="status-badge status-{{ content.status }}">
+                            {{ content.status }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <a href="{{ url_for('edit_content', content_id=content.id) }}" class="edit-btn">Düzenle</a>
+
+                            <form action="{{ url_for('delete_content', content_id=content.id) }}" method="POST" onsubmit="return confirm('Bu içeriği silmek istediğine emin misin?');">
+                                <button type="submit" class="delete-btn">Sil</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">▦</div>
+        <h4>Henüz içerik eklenmemiş</h4>
+        <p>İlk dijital içeriğini ekleyerek yayın takvimini oluşturmaya başla.</p>
+        <a href="{{ url_for('add_content') }}" class="primary-btn">İlk İçeriğini Ekle</a>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock %}

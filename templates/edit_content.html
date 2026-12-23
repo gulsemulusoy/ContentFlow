@@ -1,0 +1,62 @@
+
+{% extends "base.html" %}
+
+{% block title %}İçerik Düzenle | ContentFlow{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+    <h1>İçeriği Düzenle</h1>
+    <p>İçerik bilgilerini ve yayın durumunu güncelle.</p>
+</section>
+
+<section class="content-panel form-panel">
+    <form method="POST">
+
+        <div class="mb-4">
+            <label class="form-label">İçerik Başlığı *</label>
+            <input type="text" name="title" class="form-control"
+                   value="{{ content.title }}" required>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Yayın Platformu *</label>
+            <select name="platform" class="form-select" required>
+                {% for platform in ['Instagram', 'Facebook', 'TikTok', 'YouTube', 'LinkedIn', 'X'] %}
+                <option value="{{ platform }}"
+                    {% if content.platform == platform %}selected{% endif %}>
+                    {{ platform }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Yayın Tarihi *</label>
+            <input type="date" name="publish_date" class="form-control"
+                   value="{{ content.publish_date }}" required>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">İçerik Açıklaması</label>
+            <textarea name="description" class="form-control" rows="4">{{ content.description or '' }}</textarea>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Yayın Durumu</label>
+            <select name="status" class="form-select">
+                <option value="Taslak" {% if content.status == 'Taslak' %}selected{% endif %}>Taslak</option>
+                <option value="Planlandı" {% if content.status == 'Planlandı' %}selected{% endif %}>Planlandı</option>
+                <option value="Yayınlandı" {% if content.status == 'Yayınlandı' %}selected{% endif %}>Yayınlandı</option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('index') }}" class="cancel-btn">Vazgeç</a>
+            <button type="submit" class="primary-btn">Değişiklikleri Kaydet</button>
+        </div>
+
+    </form>
+</section>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block title %}Yeni İçerik Ekle | ContentFlow{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+    <h1>Yeni İçerik Oluştur</h1>
+    <p>Yayın takvimine yeni bir dijital içerik ekle.</p>
+</section>
+
+<section class="content-panel form-panel">
+    <form method="POST" action="{{ url_for('add_content') }}">
+
+        <div class="mb-4">
+            <label class="form-label">İçerik Başlığı *</label>
+            <input type="text" name="title" class="form-control"
+                   placeholder="Örn: Haftalık ürün tanıtımı" required>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Yayın Platformu *</label>
+            <select name="platform" class="form-select" required>
+                <option value="">Platform seçiniz</option>
+                <option value="Instagram">Instagram</option>
+                <option value="Facebook">Facebook</option>
+                <option value="TikTok">TikTok</option>
+                <option value="YouTube">YouTube</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="X">X</option>
+            </select>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Yayın Tarihi *</label>
+            <input type="date" name="publish_date" class="form-control" required>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">İçerik Açıklaması</label>
+            <textarea name="description" class="form-control" rows="4"
+                      placeholder="İçeriğin detaylarını yazınız..."></textarea>
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('index') }}" class="cancel-btn">Vazgeç</a>
+            <button type="submit" class="primary-btn">İçeriği Kaydet</button>
+        </div>
+
+    </form>
+</section>
+
+{% endblock %}

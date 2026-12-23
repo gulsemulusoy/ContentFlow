@@ -1,0 +1,357 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f6fa;
+    font-family: Arial, sans-serif;
+    color: #252b3b;
+}
+
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #19243a;
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 55px;
+}
+
+.brand-icon {
+    width: 38px;
+    height: 38px;
+    background: #7488e8;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.menu-label {
+    font-size: 11px;
+    color: #8994a9;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.menu-item {
+    display: block;
+    color: #c6cede;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 9px;
+    margin-bottom: 8px;
+}
+
+.menu-item:hover {
+    background: #303e59;
+    color: white;
+}
+
+.menu-item span {
+    margin-right: 12px;
+}
+
+.sidebar-bottom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 25px;
+    border-top: 1px solid #344057;
+}
+
+.profile-avatar {
+    background: #7488e8;
+    padding: 12px;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+.sidebar-bottom small {
+    display: block;
+    color: #aab4c5;
+    margin-top: 4px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 35px 45px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.topbar-label {
+    color: #8790a3;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.topbar h2 {
+    font-size: 22px;
+    margin-top: 7px;
+    font-weight: bold;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 12px 19px;
+    font-weight: bold;
+}
+
+.primary-btn {
+    background: #667be0;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #5267cb;
+    color: white;
+}
+
+.secondary-btn {
+    background: #eef0ff;
+    color: #596dce;
+}
+
+.welcome-section {
+    margin-bottom: 28px;
+}
+
+.welcome-section h1 {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.welcome-section p,
+.panel-heading p {
+    color: #8790a3;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card,
+.content-panel {
+    background: white;
+    border-radius: 13px;
+    padding: 23px;
+    border: 1px solid #eceef3;
+}
+
+.stat-card span {
+    color: #828b9e;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 29px;
+    margin: 13px 0 5px;
+    font-weight: bold;
+}
+
+.stat-card small {
+    color: #9ba3b2;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.panel-heading h3 {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.panel-heading p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.table thead th {
+    font-size: 11px;
+    color: #8b94a6;
+    padding: 15px 12px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.table tbody td {
+    padding: 17px 12px;
+    font-size: 13px;
+}
+
+.description-cell {
+    display: block;
+    color: #939bab;
+    margin-top: 5px;
+    max-width: 200px;
+}
+
+.status-badge {
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.status-Taslak {
+    background: #f0f1f4;
+    color: #727989;
+}
+
+.status-Planlandı {
+    background: #fff1d9;
+    color: #bd862d;
+}
+
+.status-Yayınlandı {
+    background: #e0f5e9;
+    color: #348b59;
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.action-buttons a,
+.action-buttons button {
+    border: none;
+    background: none;
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.edit-btn {
+    color: #6478d9;
+}
+
+.delete-btn {
+    color: #df6868;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 55px 15px;
+}
+
+.empty-icon {
+    font-size: 42px;
+    color: #9ba6df;
+    margin-bottom: 15px;
+}
+
+.empty-state p {
+    color: #929bad;
+    margin-bottom: 22px;
+}
+
+@media (max-width: 1000px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        width: 75px;
+        padding: 20px 10px;
+    }
+
+    .brand span,
+    .menu-label,
+    .menu-item:not(:first-of-type),
+    .sidebar-bottom > div:last-child {
+        display: none;
+    }
+
+    .main-content {
+        padding: 22px 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .topbar {
+        gap: 10px;
+    }
+}
+
+.form-panel {
+    max-width: 850px;
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #454e60;
+}
+
+.form-control,
+.form-select {
+    padding: 12px;
+    border: 1px solid #e1e5ed;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #7488e8;
+    box-shadow: 0 0 0 3px rgba(116, 136, 232, 0.12);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.cancel-btn {
+    color: #777f90;
+    text-decoration: none;
+    padding: 12px 18px;
+}
+
+.form-actions button {
+    border: none;
+    cursor: pointer;
+}
