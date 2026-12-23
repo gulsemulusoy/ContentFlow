@@ -1,9 +1,16 @@
 
 import sqlite3
+import logging
 from flask import Flask, render_template, request, redirect, url_for, flash, current_app
 
 app = Flask(__name__)
 app.secret_key = "contentflow-secret-key"
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
+
+logger = logging.getLogger(__name__)
 
 DATABASE = "contentflow.db"
 app.config["DATABASE"] = DATABASE
@@ -61,7 +68,8 @@ def add_content():
         """, (title, platform, publish_date, description))
         conn.commit()
         conn.close()
-
+        
+        logger.info("Yeni içerik eklendi: %s", title)
         flash("İçerik başarıyla eklendi.")
         return redirect(url_for("index"))
 
@@ -105,6 +113,7 @@ def edit_content(content_id):
         conn.commit()
         conn.close()
 
+        logger.info("İçerik güncellendi. ID: %s", content_id)
         flash("İçerik güncellendi.")
         return redirect(url_for("index"))
 
@@ -119,13 +128,24 @@ def delete_content(content_id):
     conn.commit()
     conn.close()
 
+    logger.info("İçerik silindi. ID: %s", content_id)
     flash("İçerik silindi.")
     return redirect(url_for("index"))
 
 
 @app.route("/health")
 def health():
-    return {"status": "healthy"}, 200
+    try:
+        conn = get_db_connection()
+        conn.execute("SELECT 1").fetchone()
+        conn.close()
+
+        logger.info("Health check başarılı.")
+        return {"status": "healthy"}, 200
+
+    except sqlite3.Error:
+        logger.exception("Health check başarısız: Veritabanı bağlantı hatası.")
+        return {"status": "unhealthy"}, 503
 
 
 if __name__ == "__main__":
