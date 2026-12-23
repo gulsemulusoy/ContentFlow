@@ -1,15 +1,16 @@
 
 import sqlite3
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, current_app
 
 app = Flask(__name__)
 app.secret_key = "contentflow-secret-key"
 
 DATABASE = "contentflow.db"
+app.config["DATABASE"] = DATABASE
 
 
 def get_db_connection():
-    conn = sqlite3.connect(DATABASE)
+    conn = sqlite3.connect(current_app.config["DATABASE"])
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -128,5 +129,7 @@ def health():
 
 
 if __name__ == "__main__":
-    init_db()
+    with app.app_context():
+        init_db()
+
     app.run(host="0.0.0.0", port=5000, debug=True)
